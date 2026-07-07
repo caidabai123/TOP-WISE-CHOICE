@@ -57,7 +57,7 @@
   <!-- Quick Services Entry -->
   <section class="quick-services">
     <div class="container">
-      <div class="quick-services-grid" v-scroll-animate-stagger="'animate-fade-in-up'">
+      <div class="quick-services-grid">
         <router-link to="/work-overseas" class="quick-service-card">
           <div class="quick-service-icon">
             <i class="fas fa-briefcase"></i>
@@ -118,12 +118,12 @@
   <!-- Services Section -->
   <section class="section services">
     <div class="container">
-      <div class="section-header" v-scroll-animate="'animate-fade-in'">
+      <div class="section-header" >
         <h2>{{ t("services_title") }}</h2>
         <p>{{ t("services_subtitle") }}</p>
       </div>
       
-      <div class="services-grid" v-scroll-animate-stagger="'animate-fade-in-up'">
+      <div class="services-grid" >
         <div class="service-card">
           <div class="service-icon">
             <i class="fas fa-briefcase"></i>
@@ -175,12 +175,12 @@
   <!-- Success Stories Section -->
   <section class="section success-stories" style="background: linear-gradient(135deg, var(--color-primary-50) 0%, var(--color-secondary-50) 100%);">
     <div class="container">
-      <div class="section-header" v-scroll-animate="'animate-fade-in'">
+      <div class="section-header" >
         <h2>{{ t("stories_title") }}</h2>
         <p>{{ t("stories_subtitle") }}</p>
       </div>
       
-      <div class="stories-carousel" v-scroll-animate-stagger="'animate-fade-in-up'">
+      <div class="stories-carousel" >
         <div class="story-card">
           <div class="story-quote"><i class="fas fa-quote-left"></i></div>
           <p class="story-text">{{ t("story_text_1") }}</p>
@@ -218,7 +218,7 @@
         </div>
       </div>
       
-      <div class="stories-cta" style="text-align: center; margin-top: var(--space-8);" v-scroll-animate="'animate-fade-in'">
+      <div class="stories-cta" style="text-align: center; margin-top: var(--space-8);" >
         <router-link to="/contact-us" class="btn btn-primary btn-lg">
           <i class="fas fa-clipboard-check"></i> {{ t("hero_cta_primary") }}
         </router-link>
@@ -229,12 +229,12 @@
   <!-- Process Section -->
   <section class="section process">
     <div class="container">
-      <div class="section-header" v-scroll-animate="'animate-fade-in'">
+      <div class="section-header" >
         <h2>{{ t("process_title") }}</h2>
         <p>{{ t("process_subtitle") }}</p>
       </div>
       
-      <div class="process-steps" v-scroll-animate-stagger="'animate-fade-in-up'">
+      <div class="process-steps" >
         <div class="process-step">
           <div class="step-number">1</div>
           <h4>{{ t("process_step1_title") }}</h4>
@@ -262,7 +262,7 @@
   <!-- CTA Section -->
   <section class="cta-section">
     <div class="container">
-      <div class="cta-content" v-scroll-animate="'animate-fade-in'">
+      <div class="cta-content" >
         <h2>{{ t("cta_title") }}</h2>
         <p>{{ t("cta_subtitle") }}</p>
         <div class="cta-buttons">
