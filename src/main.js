@@ -8,15 +8,22 @@ const normalizeHashRoute = () => {
   if (typeof window === "undefined" || typeof window.location === "undefined") return
 
   const { pathname, hash, search, origin } = window.location
+  const base = import.meta.env.BASE_URL || '/'
 
-  if (pathname === "/" || pathname === "/index.html") return
+  if (pathname === "/" || pathname === "/index.html" || pathname === base || pathname === base.replace(/\/$/, '')) return
 
-  const normalizedPath = pathname.replace(/^\/+|\/+$/g, "")
+  let normalizedPath = pathname.replace(/^\/+|\/+$/g, "")
+  
+  const basePath = base.replace(/\/$/, '').replace(/^\//, '')
+  if (basePath && normalizedPath.startsWith(basePath)) {
+    normalizedPath = normalizedPath.substring(basePath.length)
+  }
+  
   if (!normalizedPath) return
 
   const normalizedHash = hash && hash !== "#/" ? hash.replace(/^#/, "") : `/${normalizedPath}`
   const searchPart = search || ""
-  window.history.replaceState({}, "", `${origin}/#${normalizedHash}${searchPart}`)
+  window.history.replaceState({}, "", `${origin}${base}#${normalizedHash}${searchPart}`)
 }
 
 const forceScrollTop = () => {
@@ -36,6 +43,8 @@ normalizeHashRoute()
 const app = createApp(App)
 app.use(router)
 app.use(i18n)
+
+app.config.globalProperties.$baseUrl = import.meta.env.BASE_URL
 
 app.directive("scroll-animate", {
   mounted(el, binding) {

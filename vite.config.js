@@ -4,7 +4,7 @@ import path from "node:path"
 
 export default defineConfig({
   plugins: [vue()],
-  base: './',
+  base: '/TOP-WISE-CHOICE/',
   resolve: {
     alias: {
       "@": path.resolve(process.cwd(), "src"),
