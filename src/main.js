@@ -47,10 +47,13 @@ app.use(i18n)
 app.config.globalProperties.$baseUrl = import.meta.env.BASE_URL
 
 app.directive("scroll-animate", {
+  beforeMount(el) {
+    el.classList.add('scroll-animate-target')
+  },
   mounted(el, binding) {
     const options = {
       root: null,
-      rootMargin: "0px",
+      rootMargin: "-50px",
       threshold: 0.1
     }
 
@@ -58,21 +61,38 @@ app.directive("scroll-animate", {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const animationClass = binding.value || "animate-fade-in-up"
-          el.classList.add(animationClass)
+          requestAnimationFrame(() => {
+            el.classList.add(animationClass)
+          })
           observer.unobserve(el)
         }
       })
     }, options)
 
     observer.observe(el)
+
+    setTimeout(() => {
+      const rect = el.getBoundingClientRect()
+      const isInView = rect.top < window.innerHeight && rect.bottom > 0
+      if (isInView) {
+        const animationClass = binding.value || "animate-fade-in-up"
+        el.classList.add(animationClass)
+        observer.unobserve(el)
+      }
+    }, 100)
   }
 })
 
 app.directive("scroll-animate-stagger", {
+  beforeMount(el) {
+    Array.from(el.children).forEach(child => {
+      child.classList.add('scroll-animate-target')
+    })
+  },
   mounted(el, binding) {
     const options = {
       root: null,
-      rootMargin: "0px",
+      rootMargin: "-50px",
       threshold: 0.1
     }
 
@@ -81,15 +101,13 @@ app.directive("scroll-animate-stagger", {
         if (entry.isIntersecting) {
           const children = el.children
           const animationClass = binding.value || "animate-fade-in-up"
-          const delay = binding.arg || 100
+          const delay = binding.arg || 150
 
           Array.from(children).forEach((child, index) => {
-            child.style.opacity = "0"
-            child.style.transform = "translateY(30px)"
             setTimeout(() => {
-              child.classList.add(animationClass)
-              child.style.opacity = "1"
-              child.style.transform = "translateY(0)"
+              requestAnimationFrame(() => {
+                child.classList.add(animationClass)
+              })
             }, index * delay)
           })
 
